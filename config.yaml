@@ -1,0 +1,81 @@
+# Agricultural IoT Sensor Simulator Configuration
+
+sensor_settings:
+  default_interval: 60  # seconds
+  min_interval: 30
+  max_interval: 300
+
+data_output:
+  format: "json"
+  enable_console: true
+  enable_file_log: false
+  file_path: "./sensor_data.log"
+
+sensor_parameters:
+  soil_moisture:
+    min: 10.0
+    max: 60.0
+  soil_temperature:
+    min: 5.0
+    max: 40.0
+  soil_ph:
+    min: 5.5
+    max: 8.5
+  soil_nutrients:
+    min: 10.0
+    max: 50.0
+  crop_health:
+    min: 0.0
+    max: 100.0
+  soil_health:
+    min: 0.0
+    max: 100.0
+  plant_stress:
+    min: 0.0
+    max: 100.0
+  plant_growth:
+    min: 10.0
+    max: 200.0
+  battery:
+    min: 2.8
+    max: 4.2
+  signal_strength:
+    min: -120
+    max: -70
+    
+    # Existing config with InfluxDB addition
+influxdb:
+  url: "http://your-influxdb:8086"
+  token: "your-influxdb-token"
+  org: "farm-iot"
+  bucket: "sensor-data"
+
+iot:
+  endpoint: "your-iot-endpoint.amazonaws.com"
+  cert_path: "certs/device-certificate.pem.crt"
+  private_key_path: "certs/private-key.pem.key"
+  root_ca_path: "certs/root-ca.pem"
+  client_id: "farm-iot-sensor"
+  topic: "farm/sensor/data"
+
+sensors:
+  temperature:
+    min_value: -10
+    max_value: 50
+    variation: 2.0
+  humidity:
+    min_value: 0
+    max_value: 100
+    variation: 5.0
+  pressure:
+    min_value: 980
+    max_value: 1020
+    variation: 1.0
+
+locations:
+  - "greenhouse_1"
+  - "greenhouse_2"
+  - "field_north"
+  - "field_south"
+
+publishing_interval: 30

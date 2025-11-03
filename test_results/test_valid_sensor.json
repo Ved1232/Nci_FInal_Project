@@ -1,0 +1,12 @@
+{
+  "sensor_id": "TEST_VALID_001",
+  "sensor_type": "soil_moisture",
+  "timestamp": "2025-10-22T12:18:13Z",
+  "reading": {
+    "value": 35.5,
+    "unit": "%"
+  },
+  "location": "TestField_A",
+  "status": "active",
+  "sequence_id": 1
+}
